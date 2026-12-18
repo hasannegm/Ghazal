@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADAM WEAR | لوكال براند</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #15171c;
+      --card-2: #1c1f26;
+      --text: #f5f7fa;
+      --muted: #9aa2b1;
+      --accent: #ffffff;
+      --accent-text: #0c0d10;
+      --border: #262a34;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #3a404f;
+    }
+
+    .card-img-wrap {
+      aspect-ratio: 4 / 5;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card-price {
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .option-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-order {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-order:hover {
+      opacity: 0.92;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .summary-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .summary-box strong {
+      color: var(--text);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #ffffff;
+    }
+
+    .status-msg {
+      font-size: 0.86rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .status-ok {
+      color: var(--success);
+    }
+
+    .status-err {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" id="brandName">ADAM WEAR</div>
+    <div class="tag">Oversized &amp; Streetwear</div>
+  </header>
+
+  <section class="hero">
+    <h1>خامات تقيلة.. قصّة مظبوطة</h1>
+    <p>اختار التيشيرت، حدد اللون والمقاس المناسب ليك، واطلب أونلاين في ثوانٍ.</p>
+  </section>
+
+  <main class="grid" id="productsGrid"></main>
+
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إتمام الطلب</h3>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+
+      <div class="summary-box" id="orderSummary"></div>
+
+      <form id="orderForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label>الاسم بالكامل</label>
+          <input type="text" id="custName" required placeholder="مثال: آدم محمود" />
+        </div>
+
+        <div class="field">
+          <label>رقم الموبايل (واتساب)</label>
+          <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx" />
+        </div>
+
+        <div class="field">
+          <label>المنطقة / الشحن</label>
+          <select id="custZone">
+            <option value="القاهرة والجيزة (60 ج.م)" data-shipping="60">القاهرة والجيزة — 60 ج.م</option>
+            <option value="المحافظات (80 ج.م)" data-shipping="80">المحافظات — 80 ج.م</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>العنوان بالتفصيل</label>
+          <input type="text" id="custAddress" required placeholder="الشارع، رقم العمارة، الدور، علامة مميزة" />
+        </div>
+
+        <button type="submit" class="btn-order" id="submitOrderBtn">تأكيد وإرسال الطلب</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // إعدادات البراند والربط
+    // ==========================================
+    const CONFIG = {
+      brandName: "ADAM WEAR",
+      botToken: "8920752572:AAE32Ky8yo-tXMP9mTZqEmZ5U7zfGJ4D_oo",
+      adminChatId: "8812676077",
+      // بعد ربط Supabase املأ السطرين دول، ولو لسه مش مربوط هيستخدم المنتجات التجريبية بالأسفل
+      supabaseUrl: "",
+      supabaseAnonKey: ""
+    };
+
+    const DEMO_PRODUCTS = [
+      {
+        id: "demo-1",
+        name: "Heavyweight Boxy Tee - Black",
+        price: 450,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        colors: ["أسود", "أوف وايت", "رمادي غامق"],
+        sizes: ["M", "L", "XL", "XXL"]
+      },
+      {
+        id: "demo-2",
+        name: "Vintage Wash Oversized Tee",
+        price: 490,
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+        colors: ["أسود مطفي", "زيتي"],
+        sizes: ["M", "L", "XL"]
+      }
+    ];
+
+    document.getElementById("brandName").textContent = CONFIG.brandName;
+
+    let currentSelection = null;
+
+    async function fetchProducts() {
+      if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) {
+        return DEMO_PRODUCTS;
+      }
+      try {
+        const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/products?select=*&order=created_at.desc`, {
+          headers: {
+            apikey: CONFIG.supabaseAnonKey,
+            Authorization: `Bearer ${CONFIG.supabaseAnonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("Failed to load products");
+        const data = await res.json();
+        return data.length ? data : DEMO_PRODUCTS;
+      } catch (err) {
+        console.error(err);
+        return DEMO_PRODUCTS;
+      }
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      products.forEach((p, idx) => {
+        const colors = Array.isArray(p.colors) ? p.colors : ["أسود"];
+        const sizes = Array.isArray(p.sizes) ? p.sizes : ["M", "L", "XL"];
+        let selectedColor = colors[0];
+        let selectedSize = sizes[0];
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h2 class="card-title">${p.name}</h2>
+              <div class="card-price">${p.price} ج.م</div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">اللون:</span>
+              <div class="chips" id="colors-${idx}">
+                ${colors.map((c, i) => `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-val="${c}">${c}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">المقاس:</span>
+              <div class="chips" id="sizes-${idx}">
+                ${sizes.map((s, i) => `<button type="button" class="chip ${i === 0 ? "active" : ""}" data-val="${s}">${s}</button>`).join("")}
+              </div>
+            </div>
+
+            <button type="button" class="btn-order">اطلب الآن</button>
+          </div>
+        `;
+
+        card.querySelectorAll(`#colors-${idx} .chip`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            card.querySelectorAll(`#colors-${idx} .chip`).forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedColor = btn.dataset.val;
+          });
+        });
+
+        card.querySelectorAll(`#sizes-${idx} .chip`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            card.querySelectorAll(`#sizes-${idx} .chip`).forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedSize = btn.dataset.val;
+          });
+        });
+
+        card.querySelector(".btn-order").addEventListener("click", () => {
+          openOrderModal({
+            productName: p.name,
+            price: Number(p.price),
+            color: selectedColor,
+            size: selectedSize
+          });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    const modal = document.getElementById("orderModal");
+    const zoneSelect = document.getElementById("custZone");
+    const summaryBox = document.getElementById("orderSummary");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function updateSummary() {
+      if (!currentSelection) return;
+      const shipping = Number(zoneSelect.selectedOptions[0].dataset.shipping || 0);
+      const total = currentSelection.price + shipping;
+      summaryBox.innerHTML = `
+        <div><strong>المنتج:</strong> ${currentSelection.productName}</div>
+        <div><strong>اللون / المقاس:</strong> ${currentSelection.color} — ${currentSelection.size}</div>
+        <div><strong>سعر القطعة:</strong> ${currentSelection.price} ج.م | <strong>الشحن:</strong> ${shipping} ج.م</div>
+        <div style="margin-top:4px;"><strong>الإجمالي المطلوب:</strong> ${total} ج.م</div>
+      `;
+    }
+
+    function openOrderModal(selection) {
+      currentSelection = selection;
+      statusMsg.textContent = "";
+      statusMsg.className = "status-msg";
+      updateSummary();
+      modal.classList.add("open");
+    }
+
+    zoneSelect.addEventListener("change", updateSummary);
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSelection) return;
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      statusMsg.textContent = "جاري إرسال الطلب...";
+      statusMsg.className = "status-msg";
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const zoneText = zoneSelect.value;
+      const shipping = Number(zoneSelect.selectedOptions[0].dataset.shipping || 0);
+      const address = document.getElementById("custAddress").value.trim();
+      const total = currentSelection.price + shipping;
+
+      const text = [
+        `🛒 *أوردر جديد — ${CONFIG.brandName}*`,
+        `━━━━━━━━━━━━━━`,
+        `👕 *المنتج:* ${currentSelection.productName}`,
+        `🎨 *اللون:* ${currentSelection.color}`,
+        `📏 *المقاس:* ${currentSelection.size}`,
+        `💰 *الإجمالي:* ${total} ج.م (شامل ${zoneText})`,
+        `━━━━━━━━━━━━━━`,
+        `👤 *العميل:* ${name}`,
+        `📱 *الموبايل:* ${phone}`,
+        `📍 *العنوان:* ${address}`
+      ].join("\n");
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CONFIG.adminChatId,
+            text,
+            parse_mode: "Markdown"
+          })
+        });
+
+        if (!res.ok) throw new Error("Telegram API error");
+
+        statusMsg.textContent = "تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد الشحن.";
+        statusMsg.className = "status-msg status-ok";
+        e.target.reset();
+        setTimeout(() => {
+          modal.classList.remove("open");
+        }, 1800);
+      } catch (err) {
+        console.error(err);
+        statusMsg.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
+        statusMsg.className = "status-msg status-err";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    fetchProducts().then(renderProducts);
+  </script>
+</body>
+</html>
